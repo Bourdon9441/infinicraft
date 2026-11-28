@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>InfiniCraft — le jeu de combinaisons infini en français</title>
+  <meta name="description" content="Combine des éléments, découvre tout un univers. L'Infinite Craft en français, 100 % hors-ligne." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header id="header">
+    <h1>🧪 InfiniCraft</h1>
+    <p class="tagline">Glisse deux éléments l'un sur l'autre pour les combiner.</p>
+    <div id="stats">
+      <span id="counter">Découvertes : 4</span>
+      <span id="total"></span>
+    </div>
+  </header>
+
+  <aside id="sidebar">
+    <div id="search-wrap">
+      <input id="search" type="search" placeholder="Rechercher un élément…" autocomplete="off" />
+    </div>
+    <ul id="element-list"></ul>
+    <div id="sidebar-actions">
+      <button id="reset" title="Tout effacer et recommencer">🗑️ Tout effacer</button>
+    </div>
+  </aside>
+
+  <main id="board">
+    <p id="board-hint">Clique sur un élément de la liste pour le déposer ici,<br />puis superpose deux éléments pour les fusionner.</p>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <button id="sound-toggle" title="Activer / couper le son">🔊</button>
+
+  <script src="js/recipes.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

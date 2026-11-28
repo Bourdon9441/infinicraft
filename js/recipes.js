@@ -1,0 +1,258 @@
+/* ============================================================
+   InfiniCraft — Dictionnaire de recettes (100 % hors-ligne)
+   Les clés sont les noms normalisés (minuscules, sans accents),
+   triés alphabétiquement et joints par "|".
+   ============================================================ */
+
+const BASE_ELEMENTS = [
+  { name: "Eau", emoji: "💧" },
+  { name: "Feu", emoji: "🔥" },
+  { name: "Vent", emoji: "🌬️" },
+  { name: "Terre", emoji: "🌍" }
+];
+
+const RECIPES = {
+  /* Combinaisons de base */
+  "eau|feu": "Vapeur",
+  "eau|terre": "Plante",
+  "eau|vent": "Brume",
+  "feu|terre": "Lave",
+  "feu|vent": "Fumée",
+  "terre|vent": "Poussière",
+  "eau|eau": "Océan",
+  "feu|feu": "Énergie",
+  "vent|vent": "Tempête",
+  "terre|terre": "Montagne",
+
+  /* Minéraux */
+  "eau|lave": "Pierre",
+  "feu|pierre": "Métal",
+  "pierre|vent": "Sable",
+  "feu|sable": "Verre",
+  "pierre|pierre": "Mur",
+  "mur|mur": "Château",
+  "lave|montagne": "Volcan",
+  "charbon|pierre": "Diamant",
+  "metal|soleil": "Or",
+  "lune|metal": "Argent",
+
+  /* Météo et ciel */
+  "eau|tempete": "Neige",
+  "neige|neige": "Bonhomme de neige",
+  "feu|neige": "Eau",
+  "eau|neige": "Glace",
+  "feu|glace": "Eau",
+  "brume|vent": "Nuage",
+  "eau|nuage": "Pluie",
+  "feu|nuage": "Éclair",
+  "eclair|nuage": "Orage",
+  "nuage|vent": "Ciel",
+  "ciel|feu": "Soleil",
+  "ciel|pierre": "Lune",
+  "ciel|lune": "Nuit",
+  "nuit|nuit": "Étoiles",
+  "nuit|soleil": "Éclipse",
+  "ciel|ocean": "Horizon",
+  "horizon|soleil": "Coucher de soleil",
+  "pluie|soleil": "Arc-en-ciel",
+  "arc-en-ciel|nuit": "Aurore boréale",
+  "soleil|verre": "Prisme",
+
+  /* Vie et nature */
+  "energie|ocean": "Vie",
+  "ocean|vie": "Poisson",
+  "eau|vie": "Poisson",
+  "terre|vie": "Humain",
+  "vent|vie": "Oiseau",
+  "ocean|plante": "Algues",
+  "plante|plante": "Fleur",
+  "fleur|vent": "Papillon",
+  "plante|terre": "Arbre",
+  "arbre|arbre": "Forêt",
+  "feu|plante": "Cendre",
+  "fleur|terre": "Jardin",
+  "foret|vie": "Animal",
+  "animal|foret": "Ours",
+  "animal|neige": "Pingouin",
+  "animal|feu": "Dragon",
+  "pierre|vie": "Fossile",
+  "energie|fossile": "Dinosaure",
+  "dinosaure|energie": "Pétrole",
+  "machine|petrole": "Plastique",
+  "humain|montagne": "Alpiniste",
+  "humain|poisson": "Pêche",
+  "algues|poisson": "Sushi",
+
+  /* Bâtir et créer */
+  "arbre|feu": "Bois",
+  "bois|feu": "Feu de camp",
+  "bois|pierre": "Outil",
+  "bois|outil": "Maison",
+  "outil|outil": "Machine",
+  "machine|machine": "Usine",
+  "machine|vapeur": "Train",
+  "machine|metal": "Robot",
+  "energie|metal": "Électricité",
+  "electricite|verre": "Ampoule",
+  "ampoule|electricite": "Lumière",
+  "machine|vent": "Éolienne",
+  "machine|oiseau": "Avion",
+  "humain|ocean": "Bateau",
+  "bateau|machine": "Paquebot",
+  "bateau|humain": "Pirate",
+  "bateau|papier": "Carte",
+  "ile|pirate": "Trésor",
+  "ocean|terre": "Île",
+  "eau|sable": "Plage",
+  "plage|soleil": "Vacances",
+
+  /* Humanité */
+  "humain|pierre": "Statue",
+  "humain|verre": "Lunettes",
+  "feu|humain": "Cuisinier",
+  "humain|plante": "Légume",
+  "animal|humain": "Élevage",
+  "elevage|plante": "Ferme",
+  "ferme|humain": "Agriculteur",
+  "elevage|humain": "Lait",
+  "lait|lait": "Fromage",
+  "fleur|humain": "Amour",
+  "humain|maison": "Village",
+  "village|village": "Ville",
+  "ville|ville": "Métropole",
+  "train|ville": "Métro",
+  "humain|humain": "Bébé",
+  "brume|humain": "Fantôme",
+  "fantome|maison": "Maison hantée",
+  "legume|soleil": "Citrouille",
+  "citrouille|fantome": "Halloween",
+
+  /* Aventure et légendes */
+  "metal|outil": "Épée",
+  "epee|humain": "Chevalier",
+  "chevalier|dragon": "Légende",
+  "feu|foret": "Charbon",
+  "humain|or": "Roi",
+  "epee|roi": "Guerre",
+  "amour|guerre": "Paix",
+  "etoiles|humain": "Sorcier",
+  "energie|sorcier": "Magie",
+  "legende|livre": "Conte de fées",
+
+  /* Savoir */
+  "bois|machine": "Papier",
+  "oiseau|oiseau": "Plume",
+  "papier|plume": "Lettre",
+  "lettre|lettre": "Livre",
+  "livre|livre": "Bibliothèque",
+  "humain|livre": "École",
+  "bebe|ecole": "Élève",
+  "eleve|livre": "Diplôme",
+  "diplome|humain": "Médecin",
+  "ecole|humain": "Enseignant",
+
+  /* Technologie */
+  "electricite|machine": "Ordinateur",
+  "ordinateur|ordinateur": "Internet",
+  "internet|machine": "Téléphone",
+  "humain|ordinateur": "Jeu vidéo",
+  "ordinateur|vie": "Intelligence artificielle",
+  "humain|internet": "Réseau social",
+  "lumiere|ordinateur": "Télévision",
+  "lumiere|telephone": "Appareil photo",
+  "appareil photo|humain": "Selfie",
+  "humain|robot": "Androïde",
+  "internet|lettre": "E-mail",
+  "metal|verre": "Lentille",
+  "ciel|lentille": "Télescope",
+  "espace|telescope": "Galaxie",
+  "humain|lune": "Astronaute",
+  "astronaute|machine": "Fusée",
+  "ciel|fusee": "Espace",
+  "espace|vie": "Alien",
+  "alien|fusee": "OVNI",
+  "espace|machine": "Satellite",
+
+  /* Musique */
+  "bois|vent": "Flûte",
+  "flute|humain": "Musique",
+  "humain|musique": "Danse",
+  "machine|musique": "Radio",
+
+  /* Cuisine */
+  "ferme|plante": "Blé",
+  "ble|pierre": "Farine",
+  "eau|farine": "Pâte",
+  "feu|pate": "Pain",
+  "fromage|pate": "Pizza",
+  "fromage|pain": "Croque-monsieur",
+  "feu|fleur": "Miel",
+  "miel|miel": "Sucre",
+  "sucre|sucre": "Bonbon",
+  "lait|sucre": "Chocolat",
+  "lait|neige": "Crème glacée",
+  "arbre|fleur": "Fruit",
+  "energie|fruit": "Jus",
+  "eau|fleur": "Thé",
+  "legume|legume": "Salade",
+  "elevage|feu": "Steak",
+  "feu|ocean": "Sel"
+};
+
+/* Table des emojis de tous les éléments connus du jeu. */
+const EMOJIS = (() => {
+  const map = {};
+  BASE_ELEMENTS.forEach(el => { map[el.name] = el.emoji; });
+  Object.values(RECIPES).forEach(name => {
+    if (!map[name]) map[name] = emojiFor(name);
+  });
+  return map;
+})();
+
+function emojiFor(name) {
+  const table = {
+    "Vapeur": "♨️", "Plante": "🌱", "Brume": "🌁", "Lave": "🟠",
+    "Fumée": "💨", "Poussière": "🌫️", "Océan": "🌊", "Énergie": "⚡",
+    "Tempête": "🌪️", "Montagne": "⛰️", "Pierre": "🪨", "Métal": "🔩",
+    "Sable": "🟡", "Verre": "🪟", "Mur": "🧱", "Château": "🏰",
+    "Volcan": "🌋", "Neige": "❄️", "Bonhomme de neige": "⛄", "Glace": "🧊",
+    "Nuage": "☁️", "Pluie": "🌧️", "Éclair": "🌩️", "Orage": "⛈️",
+    "Ciel": "🌤️", "Soleil": "☀️", "Lune": "🌙", "Nuit": "🌌",
+    "Étoiles": "✨", "Éclipse": "🌑", "Horizon": "🌅", "Coucher de soleil": "🌇",
+    "Arc-en-ciel": "🌈", "Aurore boréale": "💫", "Prisme": "🔮",
+    "Vie": "🧬", "Poisson": "🐟", "Humain": "🧍", "Oiseau": "🐦",
+    "Algues": "🌿", "Fleur": "🌸", "Papillon": "🦋", "Arbre": "🌳",
+    "Forêt": "🌲", "Cendre": "⚫", "Jardin": "🌷", "Animal": "🐾",
+    "Ours": "🐻", "Pingouin": "🐧", "Dragon": "🐉", "Fossile": "🦴",
+    "Dinosaure": "🦖", "Pétrole": "🛢️", "Plastique": "🧴", "Alpiniste": "🧗",
+    "Pêche": "🎣", "Sushi": "🍣",
+    "Bois": "🪵", "Feu de camp": "🏕️", "Outil": "🔨", "Maison": "🏠",
+    "Machine": "⚙️", "Usine": "🏭", "Train": "🚂", "Robot": "🤖",
+    "Électricité": "🔌", "Ampoule": "💡", "Lumière": "🔆", "Éolienne": "🌀",
+    "Avion": "✈️", "Bateau": "⛵", "Paquebot": "🚢", "Pirate": "🏴‍☠️",
+    "Carte": "🗺️", "Trésor": "💰", "Île": "🏝️", "Plage": "🏖️", "Vacances": "🌴",
+    "Statue": "🗿", "Lunettes": "👓", "Cuisinier": "👨‍🍳", "Légume": "🥕",
+    "Élevage": "🐄", "Ferme": "🚜", "Agriculteur": "👨‍🌾", "Lait": "🥛",
+    "Fromage": "🧀", "Amour": "❤️", "Village": "🏘️", "Ville": "🏙️",
+    "Métropole": "🌃", "Métro": "🚇", "Bébé": "👶", "Fantôme": "👻",
+    "Maison hantée": "🏚️", "Citrouille": "🎃", "Halloween": "🕸️",
+    "Épée": "⚔️", "Chevalier": "🛡️", "Légende": "📜", "Charbon": "⬛",
+    "Diamant": "💎", "Or": "🪙", "Argent": "🥈",
+    "Roi": "👑", "Guerre": "💥", "Paix": "🕊️", "Sorcier": "🧙",
+    "Magie": "🪄", "Conte de fées": "🧚",
+    "Papier": "📄", "Plume": "🪶", "Lettre": "✉️", "Livre": "📖",
+    "Bibliothèque": "📚", "École": "🏫", "Élève": "🎒", "Diplôme": "🎓",
+    "Médecin": "👨‍⚕️", "Enseignant": "👩‍🏫",
+    "Ordinateur": "💻", "Internet": "🌐", "Téléphone": "📱", "Jeu vidéo": "🎮",
+    "Intelligence artificielle": "🧠", "Réseau social": "💬", "Télévision": "📺",
+    "Appareil photo": "📷", "Selfie": "🤳", "Androïde": "🦾", "E-mail": "📧",
+    "Lentille": "🔍", "Télescope": "🔭", "Galaxie": "🌠", "Astronaute": "👨‍🚀",
+    "Fusée": "🚀", "Espace": "🪐", "Alien": "👽", "OVNI": "🛸", "Satellite": "🛰️",
+    "Flûte": "🪈", "Musique": "🎵", "Danse": "💃", "Radio": "📻",
+    "Blé": "🌾", "Farine": "🥣", "Pâte": "🫓", "Pain": "🍞", "Pizza": "🍕",
+    "Croque-monsieur": "🥪", "Miel": "🍯", "Sucre": "🍬", "Bonbon": "🍭",
+    "Chocolat": "🍫", "Crème glacée": "🍦", "Fruit": "🍎", "Jus": "🧃",
+    "Thé": "🍵", "Salade": "🥗", "Steak": "🥩", "Sel": "🧂"
+  };
+  return table[name] || "❓";
+}
